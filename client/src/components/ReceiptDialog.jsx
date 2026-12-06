@@ -110,6 +110,14 @@ export default function ReceiptDialog({ detail, onClose, onReview, onCorrect }) 
   const fixButtonRef = useRef(null);
   const [correcting, setCorrecting] = useState(false);
   const [doneMessage, setDoneMessage] = useState('');
+  /* Para onde o foco vai depois do próximo render. O efeito roda depois de cada render, quando o texto do status já está no DOM (#53) */
+  const focusAfter = useRef(null);
+
+  useEffect(() => {
+    if (!focusAfter.current) return;
+    focusAfter.current.current?.focus();
+    focusAfter.current = null;
+  });
 
   useEffect(() => {
     const opener = document.activeElement;
@@ -141,7 +149,7 @@ export default function ReceiptDialog({ detail, onClose, onReview, onCorrect }) 
   /* Cancela a correção e devolve o foco ao botão que a abriu */
   function cancelCorrection() {
     setCorrecting(false);
-    setTimeout(() => fixButtonRef.current?.focus(), 0);
+    focusAfter.current = fixButtonRef;
   }
 
   /* Salva a correção; devolve a mensagem de erro, se houver, para o formulário mostrar.
@@ -150,20 +158,22 @@ export default function ReceiptDialog({ detail, onClose, onReview, onCorrect }) 
     if (sameAsReading(receipt, values)) {
       setCorrecting(false);
       setDoneMessage('Nada mudou. A leitura segue como estava.');
-      setTimeout(() => fixButtonRef.current?.focus(), 0);
+      focusAfter.current = fixButtonRef;
       return '';
     }
     const message = await onCorrect(values);
     if (message) return message;
     setCorrecting(false);
     setDoneMessage('Correção salva.');
-    closeRef.current?.focus();
+    focusAfter.current = closeRef;
     return '';
   }
 
   const { receipt, products } = detail;
   /* A região role="status" fica sempre no DOM e só o texto muda: assim os leitores de tela anunciam (#45) */
   const statusText = correcting ? '' : doneMessage || REVIEW_LABELS[receipt.review_status] || '';
+  /* O botão que recebe o foco é descrito pelo aviso: se o leitor de tela descartar o anúncio da região, lê o aviso junto com o botão (#53) */
+  const describedBy = !correcting && doneMessage ? 'receipt-status' : undefined;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
       <div ref={boxRef} role="dialog" aria-modal="true" aria-labelledby="receipt-title" className="max-h-[80vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white p-6">
@@ -184,7 +194,7 @@ export default function ReceiptDialog({ detail, onClose, onReview, onCorrect }) 
         )}
         <p className="mb-4 text-right font-bold">Total: {formatBRL(receipt.total_amount)}</p>
         <div className="mb-4 rounded-lg border border-gray-200 p-3">
-          <p role="status" className={statusText ? 'mb-2 text-sm text-gray-700' : 'sr-only'}>{statusText}</p>
+          <p id="receipt-status" role="status" className={statusText ? 'mb-2 text-sm text-gray-700' : 'sr-only'}>{statusText}</p>
           {correcting ? (
             <CorrectionForm receipt={receipt} onSave={saveCorrection} onCancel={cancelCorrection} />
           ) : receipt.review_status ? null : (
@@ -192,12 +202,12 @@ export default function ReceiptDialog({ detail, onClose, onReview, onCorrect }) 
               <p className="mb-2 text-sm text-gray-900">A leitura da IA estava certa?</p>
               <div className="flex gap-2">
                 <button type="button" onClick={() => { setDoneMessage(''); onReview('accepted'); }} className="flex-1 rounded-lg bg-green-700 py-2 text-sm text-white hover:bg-green-800">Sim, sem correção</button>
-                <button ref={fixButtonRef} type="button" onClick={() => (onCorrect ? setCorrecting(true) : onReview('corrected'))} className="flex-1 rounded-lg border border-gray-400 py-2 text-sm text-gray-900 hover:bg-gray-100">Precisei corrigir</button>
+                <button ref={fixButtonRef} type="button" aria-describedby={describedBy} onClick={() => (onCorrect ? setCorrecting(true) : onReview('corrected'))} className="flex-1 rounded-lg border border-gray-400 py-2 text-sm text-gray-900 hover:bg-gray-100">Precisei corrigir</button>
               </div>
             </>
           )}
         </div>
-        <button ref={closeRef} type="button" onClick={onClose} className="w-full rounded-lg bg-gray-700 py-2 text-white hover:bg-gray-800">Fechar</button>
+        <button ref={closeRef} type="button" aria-describedby={describedBy} onClick={onClose} className="w-full rounded-lg bg-gray-700 py-2 text-white hover:bg-gray-800">Fechar</button>
       </div>
     </div>
   );
