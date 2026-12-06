@@ -256,6 +256,38 @@ describe('o aviso vem antes do foco (#53)', () => {
     expect(document.activeElement).toBe(sim);
   });
 
+  it('com erro ao salvar, o foco fica no formulário e não vai ao Fechar (R19, Q5)', async () => {
+    const onCorrect = vi.fn().mockResolvedValue('Já existe um cupom com esta data e este total neste perfil.');
+    // Funções estáveis, como no ReceiptsList (closeDetail com useCallback): um onClose novo refaria o efeito de abertura do diálogo
+    const onClose = () => {};
+    const onReview = () => {};
+    const dialogo = (detail) => <main><ReceiptDialog detail={detail} onClose={onClose} onReview={onReview} onCorrect={onCorrect} /></main>;
+    const { rerender } = render(dialogo(DETAIL));
+    await userEvent.click(screen.getByRole('button', { name: 'Precisei corrigir' }));
+    const total = screen.getByLabelText('Total (R$)');
+    await userEvent.clear(total);
+    await userEvent.type(total, '30,00');
+    const salvar = screen.getByRole('button', { name: 'Salvar correção' });
+    await userEvent.click(salvar);
+    expect((await screen.findByRole('alert')).textContent).toMatch(/Já existe um cupom/);
+    const fechar = screen.getByRole('button', { name: 'Fechar' });
+    await new Promise((r) => setTimeout(r, 0));
+    expect(document.activeElement).not.toBe(fechar);
+    expect(document.activeElement).toBe(salvar);
+    expect(fechar.hasAttribute('aria-describedby')).toBe(false);
+    expect(screen.getByLabelText('Loja')).toBeTruthy();
+    // Um render seguinte do diálogo (o pai atualizou o cupom) também não leva o foco embora
+    rerender(dialogo({ ...DETAIL }));
+    expect(document.activeElement).toBe(salvar);
+  });
+
+  it('cupom já revisado: o rótulo da revisão aparece no status, mas não descreve o Fechar (R19, Q9)', () => {
+    render(<main><ReceiptDialog detail={{ ...DETAIL, receipt: { ...RECEIPT, review_status: 'corrected' } }} onClose={() => {}} onReview={() => {}} onCorrect={vi.fn()} /></main>);
+    expect(screen.getByRole('status').textContent).toBe('Leitura marcada como corrigida.');
+    expect(screen.queryByRole('button', { name: 'Precisei corrigir' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Fechar' }).hasAttribute('aria-describedby')).toBe(false);
+  });
+
   it('sem aviso, nada descreve os botões: cancelar a correção devolve o foco sem aria-describedby', async () => {
     render(<main><ReceiptDialog detail={DETAIL} onClose={() => {}} onReview={() => {}} onCorrect={vi.fn()} /></main>);
     await userEvent.click(screen.getByRole('button', { name: 'Precisei corrigir' }));
