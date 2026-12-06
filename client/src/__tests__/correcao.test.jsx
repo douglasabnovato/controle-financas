@@ -188,4 +188,83 @@ describe('refinos da correção (#45)', () => {
     }
   });
 });
+/* Registra, a cada vez que o foco entra num elemento, o texto do status e a descrição ligada a ele naquele instante */
+function registrarFoco() {
+  const registro = [];
+  const ouvir = (e) => registro.push({
+    nome: e.target.textContent,
+    status: document.querySelector('[role="status"]')?.textContent ?? null,
+    descricao: e.target.getAttribute('aria-describedby'),
+  });
+  document.addEventListener('focusin', ouvir);
+  return { registro, parar: () => document.removeEventListener('focusin', ouvir) };
+}
+
+describe('o aviso vem antes do foco (#53)', () => {
+  it('"Nada mudou": o texto do status já trocou quando o foco volta ao botão, e o botão é descrito por ele', async () => {
+    render(<main><ReceiptDialog detail={DETAIL} onClose={() => {}} onReview={() => {}} onCorrect={vi.fn()} /></main>);
+    await userEvent.click(screen.getByRole('button', { name: 'Precisei corrigir' }));
+    const foco = registrarFoco();
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar correção' }));
+    const botao = await vi.waitFor(() => {
+      const b = screen.getByRole('button', { name: 'Precisei corrigir' });
+      expect(document.activeElement).toBe(b);
+      return b;
+    });
+    foco.parar();
+    const chegada = foco.registro.filter((r) => r.nome === 'Precisei corrigir');
+    expect(chegada).toHaveLength(1);
+    expect(chegada[0].status).toBe('Nada mudou. A leitura segue como estava.');
+    const status = screen.getByRole('status');
+    expect(status.id).not.toBe('');
+    expect(chegada[0].descricao).toBe(status.id);
+    expect(botao.getAttribute('aria-describedby')).toBe(status.id);
+    expect(await violations()).toEqual([]);
+  });
+
+  it('"Correção salva.": o foco vai ao Fechar só depois de o texto trocar, e o Fechar é descrito pelo status', async () => {
+    const onCorrect = vi.fn().mockResolvedValue('');
+    render(<main><ReceiptDialog detail={DETAIL} onClose={() => {}} onReview={() => {}} onCorrect={onCorrect} /></main>);
+    await userEvent.click(screen.getByRole('button', { name: 'Precisei corrigir' }));
+    await userEvent.clear(screen.getByLabelText('Total (R$)'));
+    await userEvent.type(screen.getByLabelText('Total (R$)'), '25,50');
+    const foco = registrarFoco();
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar correção' }));
+    const fechar = screen.getByRole('button', { name: 'Fechar' });
+    await vi.waitFor(() => expect(document.activeElement).toBe(fechar));
+    foco.parar();
+    expect(onCorrect).toHaveBeenCalledTimes(1);
+    const chegada = foco.registro.filter((r) => r.nome === 'Fechar');
+    expect(chegada).toHaveLength(1);
+    expect(chegada[0].status).toBe('Correção salva.');
+    expect(chegada[0].descricao).toBe(screen.getByRole('status').id);
+    expect(await violations()).toEqual([]);
+  });
+
+  it('o foco vai uma vez só: depois do "Correção salva.", outro render não puxa o foco de volta ao Fechar', async () => {
+    const onReview = vi.fn();
+    render(<main><ReceiptDialog detail={DETAIL} onClose={() => {}} onReview={onReview} onCorrect={vi.fn().mockResolvedValue('')} /></main>);
+    await userEvent.click(screen.getByRole('button', { name: 'Precisei corrigir' }));
+    await userEvent.clear(screen.getByLabelText('Total (R$)'));
+    await userEvent.type(screen.getByLabelText('Total (R$)'), '25,50');
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar correção' }));
+    await vi.waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Fechar' })));
+    const sim = screen.getByRole('button', { name: 'Sim, sem correção' });
+    await userEvent.click(sim);
+    expect(onReview).toHaveBeenCalledWith('accepted');
+    expect(screen.getByRole('status').textContent).toBe('');
+    expect(document.activeElement).toBe(sim);
+  });
+
+  it('sem aviso, nada descreve os botões: cancelar a correção devolve o foco sem aria-describedby', async () => {
+    render(<main><ReceiptDialog detail={DETAIL} onClose={() => {}} onReview={() => {}} onCorrect={vi.fn()} /></main>);
+    await userEvent.click(screen.getByRole('button', { name: 'Precisei corrigir' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+    const botao = screen.getByRole('button', { name: 'Precisei corrigir' });
+    await vi.waitFor(() => expect(document.activeElement).toBe(botao));
+    expect(botao.hasAttribute('aria-describedby')).toBe(false);
+    expect(screen.getByRole('button', { name: 'Fechar' }).hasAttribute('aria-describedby')).toBe(false);
+    expect(screen.getByRole('status').textContent).toBe('');
+  });
+});
 /* Fim de correcao.test.jsx */
