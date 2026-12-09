@@ -1,6 +1,6 @@
 # MVP — Controle Finanças
 
-> Fonte única do estado. Tabela atual no topo; as anteriores estão em "Histórico", no fim. Revisto em 18/11/2026, às 21h16: evidências de 6, 8 e 11 com o fluxo no celular (#42) e os refinos da correção (#45).
+> Fonte única do estado. Tabela atual no topo; as anteriores estão em "Histórico", no fim. Revisto em 18/11/2026, às 21h16: evidências de 6, 8 e 11 com o fluxo no celular (#42) e os refinos da correção (#45). Revisto em 09/12/2026, sem mudar a contagem: a `main` recebeu os PRs #52 (19/11), #58 (25/11) e #60 (07/12, CI verde no run 47833153520); a API publicada segue anterior à `main` (`/health` 404 às 03h54, #7), e o README passa a dizer isso (#54).
 
 **Nível:** Vitrine (N2), 12 critérios.
 
