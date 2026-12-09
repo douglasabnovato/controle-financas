@@ -12,6 +12,17 @@
 
 ---
 
+## 🖼️ Telas
+
+<p>
+  <img src="assets/demonstracao-computador.png" width="520" alt="Painel no computador: total de cupons, total gasto, ticket médio, leituras aceitas, estabelecimentos com maior gasto, envio de cupom e catálogo">
+  <img src="assets/demonstracao-celular.png" width="240" alt="O mesmo painel no celular, com os 4 indicadores empilhados e os estabelecimentos com maior gasto">
+</p>
+
+*Capturas de 09/12/2026, do build da branch da sprint, com a API simulada e só dados fictícios: lojas, valores e perfil inventados, sem cupom real. Na primeira imagem (computador, 1280 px), o painel inteiro. Na segunda (celular, 375 px), o começo dele. O botão "Choose File" é o controle de arquivo do navegador da captura, que estava em inglês; num navegador em português aparece "Escolher arquivo".*
+
+---
+
 ## Estado e próximos passos (09/12/2026)
 
 **Estado:** 8 de 12 critérios atendidos; **Finalizado: sim**, porque os 4 parciais (3, 5, 9 e 10) dependem do responsável, cada um com issue. O 9 segue parcial pela API publicada com rotas sem token (#47, #7). Detalhes em [`documentacao/MVP.md`](documentacao/MVP.md).
@@ -25,7 +36,6 @@
 
 **Próximos passos**
 - #9 Medir a taxa de aceite da leitura de cupons, depois que a API atual estiver no ar (#7).
-- #57 Mostrar as telas do site no README.
 
 **Com o responsável** (`depende-do-responsavel`)
 - #7 Republicar a API a partir da `main`; depois, #47 tirar do ar as rotas sem token da API antiga.
