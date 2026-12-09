@@ -19,7 +19,7 @@
   <img src="assets/demonstracao-celular.png" width="240" alt="O mesmo painel no celular, com os 4 indicadores empilhados e os estabelecimentos com maior gasto">
 </p>
 
-*Capturas de 09/12/2026, do build da branch da sprint, com a API simulada e só dados fictícios: lojas, valores e perfil inventados, sem cupom real. Na primeira imagem (computador, 1280 px), o painel inteiro. Na segunda (celular, 375 px), o começo dele. O botão "Choose File" é o controle de arquivo do navegador da captura, que estava em inglês; num navegador em português aparece "Escolher arquivo".*
+*Capturas de 09/12/2026, do build da branch da sprint, com a API simulada e só dados fictícios: lojas, valores e perfil inventados, sem cupom real. Na primeira imagem (computador, 768 px de largura, para o texto ficar legível no README), o painel inteiro. Na segunda (celular, 375 px), o começo dele. O botão "Choose File" é o controle de arquivo do navegador da captura, que estava em inglês; num navegador em português aparece "Escolher arquivo".*
 
 ---
 
