@@ -6,31 +6,43 @@
 
 ## 🌐 Em produção
 
-- Front: https://douglasabnovato.github.io/controle-financas/ (GitHub Pages, ainda pela pasta `docs/` da `main`; a troca para o GitHub Actions é do responsável, #19). Em 16/11/2026: 200, mesmo `index.html` da `docs/` da `main`.
-- API: `controle-financas-api-71f6.onrender.com` (Render Free, `render.yaml`) + PostgreSQL no Supabase. **Em 16/11/2026, a versão no ar segue anterior à `main`:** `/health` responde 404. O front abre, mas avisa isso na entrada, e o cadastro pode falhar. Republicar é do responsável (#7).
+- Front: https://douglasabnovato.github.io/controle-financas/ (GitHub Pages, ainda pela pasta `docs/` da `main`; a troca para o GitHub Actions é do responsável, #19). Em 09/12/2026: 200, com o mesmo `assets/index-Br5-QRyj.js` da `docs/` da `main` (build de 06/12/2026, #53).
+- API: `controle-financas-api-71f6.onrender.com` (Render Free, `render.yaml`) + PostgreSQL no Supabase. **Em 09/12/2026, 03h54, a versão no ar segue anterior à `main`:** `/health` responde 404. O front abre, mas avisa isso na entrada, e o cadastro pode falhar. Republicar é do responsável (#7).
 - Passo a passo: [documentacao/DEPLOY.md](documentacao/DEPLOY.md)
 
 ---
 
-## Estado e próximos passos (ciclo de 16/11/2026)
+## 🖼️ Telas
 
-**Estado:** 8 de 12 critérios atendidos; **Finalizado: sim**, porque os 4 parciais (3, 5, 9 e 10) dependem do responsável, cada um com issue. O 9 segue parcial pela API publicada com rotas sem token (#47, #7); os alertas do Dependabot estão ligados desde 16/11/2026, com 0 alertas abertos. Detalhes em [`documentacao/MVP.md`](documentacao/MVP.md).
+<p>
+  <img src="assets/demonstracao-computador.png" width="520" alt="Painel no computador: total de cupons, total gasto, ticket médio, leituras aceitas, estabelecimentos com maior gasto, envio de cupom e catálogo">
+  <img src="assets/demonstracao-celular.png" width="240" alt="O mesmo painel no celular, com os 4 indicadores empilhados e os estabelecimentos com maior gasto">
+</p>
 
-**O que foi feito neste ciclo** (PR para a `developer/sprint-2026-11-19`; a `main` espera a revisão do responsável)
-- Correção da leitura: "Precisei corrigir" abre loja, data e total já preenchidos; a API (`PATCH /api/receipts/:id`) valida e só altera o cupom do perfil; catálogo e painel se atualizam (#29).
-- Fluxo principal no navegador só pelo teclado, com o foco visível do app conferido e axe em cada tela, mais o teste da correção (#30, #20).
-- Saíram o código antigo da API, que nada carregava e tinha rotas sem token, e 5 fotos de cupom com dados pessoais de terceiros (o histórico fica com o responsável, #43).
-- `MVP.md` conferido: critério 9 "Parcial" com os alertas do Dependabot desligados (#38); Lighthouse medido de novo no site publicado.
+*Capturas de 09/12/2026, do build da branch da sprint, com a API simulada e só dados fictícios: lojas, valores e perfil inventados, sem cupom real. Na primeira imagem (computador, 768 px de largura, para o texto ficar legível no README), o painel inteiro. Na segunda (celular, 375 px), o começo dele. O botão "Choose File" é o controle de arquivo do navegador da captura, que estava em inglês; num navegador em português aparece "Escolher arquivo".*
 
-**Ciclos anteriores:** 10/11/2026 (PR #37: teste no navegador com a API real, medição sem cookie, deploy do Pages pronto no CI) e 07/11/2026 (PR #31: axe depois do login, dicas de foto e reenvio). Os dois entraram na `main` pelo PR #33.
+---
+
+## Estado e próximos passos (09/12/2026)
+
+**Estado:** 8 de 12 critérios atendidos; **Finalizado: sim**, porque os 4 parciais (3, 5, 9 e 10) dependem do responsável, cada um com issue. O 9 segue parcial pela API publicada com rotas sem token (#47, #7). Detalhes em [`documentacao/MVP.md`](documentacao/MVP.md).
+
+**A `main` hoje:** última entrada pelo PR #60, em 07/12/2026 (`c944c1d`), com o CI verde nos jobs `client`, `server` e `e2e` (run [47833153520](https://github.com/douglasabnovato/controle-financas/actions/runs/47833153520)). O que entrou desde 16/11/2026:
+- 19/11/2026, PR #52: refinos da correção da leitura (#45) e fluxo principal no celular a 375 px (#42).
+- 25/11/2026, PR #58: bloco Produto no `MVP.md` (problema, público, hipótese e métrica).
+- 07/12/2026, PR #60: o aviso da correção vem antes do foco e descreve o botão (#53), `ws` 8.23.1 no `server` e a `docs/` com o build atual do client.
+
+**Ciclos anteriores:** 16/11/2026 (PR #46: correção da leitura, fluxo só pelo teclado e limpeza de segurança), 10/11/2026 (PR #37) e 07/11/2026 (PR #31), já na `main`.
 
 **Próximos passos**
-- #7 Republicar a API a partir da `main` (responsável).
-- #19 Trocar a fonte do Pages para GitHub Actions (responsável); depois, #40 tirar a `docs/`.
-- #35 Criar a conta do GoatCounter (responsável).
-- #38 Ligar os alertas do Dependabot (ligados pelo responsável em 16/11/2026, com 0 alertas abertos; a issue fica para ele fechar).
-- #43 Decidir sobre as fotos com dados pessoais no histórico (responsável).
-- #9 Medir a taxa de aceite, #36 validar com uma pessoa de fora, #41 corrigir os itens do cupom, #42 testar no celular.
+- #9 Medir a taxa de aceite da leitura de cupons, depois que a API atual estiver no ar (#7).
+
+**Com o responsável** (`depende-do-responsavel`)
+- #7 Republicar a API a partir da `main`; depois, #47 tirar do ar as rotas sem token da API antiga.
+- #19 Publicar o front pelo GitHub Actions, sem o build versionado em `docs/`.
+- #35 Criar a conta do GoatCounter e conferir a medição.
+- #43 Decidir sobre as fotos com dados pessoais no histórico do Git.
+- #22 Confirmar a meta da hipótese; #39 exigir o job `e2e` para mesclar; #38 e #32 esperam só o fechamento por ele.
 
 **Onde está a documentação**
 - Estado dos critérios: [`documentacao/MVP.md`](documentacao/MVP.md)

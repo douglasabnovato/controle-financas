@@ -1,6 +1,6 @@
 # MVP — Controle Finanças
 
-> Fonte única do estado. Tabela atual no topo; as anteriores estão em "Histórico", no fim. Revisto em 18/11/2026, às 21h16: evidências de 6, 8 e 11 com o fluxo no celular (#42) e os refinos da correção (#45).
+> Fonte única do estado. Tabela atual no topo; as anteriores estão em "Histórico", no fim. Revisto em 18/11/2026, às 21h16: evidências de 6, 8 e 11 com o fluxo no celular (#42) e os refinos da correção (#45). Revisto em 09/12/2026, sem mudar a contagem: a `main` recebeu os PRs #52 (19/11), #58 (25/11) e #60 (07/12, CI verde no run 47833153520); a API publicada segue anterior à `main` (`/health` 404 às 03h54, #7), e o README passa a dizer isso (#54). Auditoria de 09/12/2026, também sem mudar a contagem: os 4 parciais conferidos de novo (`/health` 404, rotas sem token com 500, Pages `legacy` da `/docs`, 0 alertas abertos), e as próximas tarefas sem os 2 itens já feitos.
 
 **Nível:** Vitrine (N2), 12 critérios.
 
@@ -44,9 +44,8 @@
 
 - Republicar a API no Render e conferir a autenticação (responsável, #7).
 - Trocar a fonte do Pages para GitHub Actions (responsável, #19) e depois tirar a `docs/` (critério 3 da #19).
-- Ligar os alertas do Dependabot (responsável, #38) e decidir sobre as fotos no histórico (responsável, #43).
+- Decidir sobre as fotos no histórico (responsável, #43). Os alertas do Dependabot já estão ligados (`gh api -i repos/douglasabnovato/controle-financas/vulnerability-alerts`, 09/12/2026: 204), com 0 abertos; a #38 segue aberta, para o responsável fechar.
 - Medir a taxa de aceite da leitura, depois da #7 (#9).
-- Levar à `main` o fluxo no celular (#42) e os refinos da correção (#45), do PR #51.
 
 ## Fora do MVP
 
@@ -54,6 +53,7 @@ Insights, variação de preços, múltiplos idiomas e correção item a item dos
 
 ## Histórico
 
+- 09/12/2026: auditoria do MVP contra o código e o GitHub. Os critérios 3, 5, 9 e 10 seguem Parciais, com os fatos conferidos de novo: `curl https://controle-financas-api-71f6.onrender.com/health` 404; `/api/users/1` e `/api/receipts/1` sem token, 500; `gh api .../pages`: `legacy`, `main:/docs`; `gh api ".../dependabot/alerts?state=open" --jq length`: 0. Saíram das próximas tarefas: levar #42 e #45 à `main` (PR #52, 19/11, as 2 issues fechadas) e ligar os alertas (#38, feito). Resumo sem mudança (8 de 12).
 - 20/11/2026: bloco Produto padronizado, sem mudar critérios.
 - 18/11/2026, 21h16: evidências dos critérios 6, 8 e 11 trocadas pelo run 44427454310 (PR #51): `client` 34 de 34, `e2e` 4 passed com a largura de celular (#42), correção sem mudança e data sem fuso (#45). Resumo sem mudança (8 de 12). A #40 foi fechada como duplicada do critério 3 da #19; a #41 segue fora do MVP.
 - 16/11/2026, 12h29: critério 9 segue "Parcial" só pela API publicada com rotas sem token (#47, #7). A parte dos alertas trocou: antes a API respondia 403 (alertas desligados, engenharia#33); agora há 0 alertas abertos. Resumo sem mudança (8 de 12).
