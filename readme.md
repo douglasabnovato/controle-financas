@@ -15,11 +15,11 @@
 ## 🖼️ Telas
 
 <p>
-  <img src="assets/demonstracao-computador.png" width="520" alt="Painel no computador: total de cupons, total gasto, ticket médio, leituras aceitas, estabelecimentos com maior gasto, envio de cupom e catálogo">
-  <img src="assets/demonstracao-celular.png" width="240" alt="O mesmo painel no celular, com os 4 indicadores empilhados e os estabelecimentos com maior gasto">
+  <img src="assets/demonstracao-computador-2026-12-26.png" width="620" alt="Demonstração no computador: total de cupons, total gasto, ticket médio, leituras aceitas, estabelecimentos com maior gasto e o envio de cupom">
+  <img src="assets/demonstracao-celular-2026-12-26.png" width="190" alt="A mesma demonstração no celular, com os indicadores empilhados">
 </p>
 
-*Capturas de 09/12/2026, do build da branch da sprint, com a API simulada e só dados fictícios: lojas, valores e perfil inventados, sem cupom real. Na primeira imagem (computador, 768 px de largura, para o texto ficar legível no README), o painel inteiro. Na segunda (celular, 375 px), o começo dele. O botão "Choose File" é o controle de arquivo do navegador da captura, que estava em inglês; num navegador em português aparece "Escolher arquivo".*
+*Capturas de 26/12/2026, da demonstração rodando no computador, em 1366 px e 375 px, só com dados inventados. O botão "Choose File" é o controle de arquivo do navegador, que estava em inglês; num navegador em português aparece "Escolher arquivo".*
 
 ---
 
