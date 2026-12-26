@@ -8,7 +8,10 @@ import { keys, storage } from './services/api';
 import { demo, DEMO_PROFILE } from './services/demo';
 
 export default function App() {
-  const [profileId, setProfileId] = useState(() => (storage.get(keys.TOKEN_KEY) ? storage.get(keys.PROFILE_KEY) : null));
+  const [profileId, setProfileId] = useState(() => {
+    if (demo.retomar()) return DEMO_PROFILE;
+    return storage.get(keys.TOKEN_KEY) ? storage.get(keys.PROFILE_KEY) : null;
+  });
   const [refresh, setRefresh] = useState(0);
 
   const isDemo = demo.ativa();

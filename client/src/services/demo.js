@@ -1,4 +1,4 @@
-/* Demonstração sem token: cupons inventados, guardados só na memória da aba. Com ela ligada, o cliente da API troca o
+/* Demonstração sem token: cupons inventados, guardados só na memória da aba; recarregar recomeça dos mesmos cupons. Com ela ligada, o cliente da API troca o
    transporte por este arquivo, então nenhum pedido sai do navegador e nada é gravado na API */
 export const DEMO_PROFILE = 'demonstracao';
 export const DEMO_UPLOAD_TEXT = 'Na demonstração, a foto não é enviada nem lida. Para ler um cupom de verdade, configure o acesso com um token.';
@@ -14,6 +14,21 @@ const CUPONS = [
 ];
 
 const centavos = (n) => Math.round(n * 100) / 100;
+
+/* Lembra na aba que a demonstração está ligada; sem armazenamento, ela só não sobrevive a recarregar */
+const CHAVE = 'cf_demonstracao';
+const marca = {
+  existe() {
+    try { return window.sessionStorage.getItem(CHAVE) === '1'; } catch { return false; }
+  },
+  por() {
+    try { window.sessionStorage.setItem(CHAVE, '1'); } catch { /* segue só na memória */ }
+  },
+  tirar() {
+    try { window.sessionStorage.removeItem(CHAVE); } catch { /* nada a remover */ }
+  },
+};
+
 let ligada = false;
 let cupons = [];
 
@@ -21,11 +36,18 @@ export const demo = {
   /* Começa sempre dos mesmos cupons */
   ligar() {
     ligada = true;
+    marca.por();
     cupons = CUPONS.map((c) => ({ ...c, total_amount: centavos(c.products.reduce((s, p) => s + p.total_price, 0)) }));
   },
   desligar() {
     ligada = false;
     cupons = [];
+    marca.tirar();
+  },
+  /* Ao abrir a página: religa se a aba já estava na demonstração */
+  retomar() {
+    if (marca.existe()) this.ligar();
+    return ligada;
   },
   ativa: () => ligada,
 };

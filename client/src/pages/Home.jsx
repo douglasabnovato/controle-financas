@@ -1,4 +1,4 @@
-/* Configuração de acesso: token da API, dados do usuário e primeira BU (o  u uso de um perfil existente) */
+/* Configuração de acesso: token da API, dados do usuário e primeira BU (ou uso de um perfil existente) */
   import { useEffect, useState } from 'react';
   import api, { API_STATUS_TEXT, checkApiHealth, errorMessage, keys, storage } from '../services/api';
   import Notice from '../components/Notice';

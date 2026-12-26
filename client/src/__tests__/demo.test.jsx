@@ -53,6 +53,26 @@ describe('demonstração', () => {
     expect(demo.ativa()).toBe(false);
   });
 
+  it('recarregar continua na demonstração, com os cupons do começo; depois de sair, não', async () => {
+    await entrar();
+    await screen.findByText('Farmácia Fictícia (1 visita)');
+    cleanup();
+    /* Página nova: o módulo começa do zero e só a marca da aba continua */
+    vi.resetModules();
+    const { default: AppNovo } = await import('../App');
+    const { default: apiNova } = await import('../services/api');
+    apiNova.defaults.adapter = rede;
+    render(<AppNovo />);
+    expect(await screen.findByText('Farmácia Fictícia (1 visita)')).toBeTruthy();
+    expect(screen.getByText(/dados inventados/)).toBeTruthy();
+    expect(rede).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole('button', { name: 'Sair da demonstração' }));
+    expect(sessionStorage).toHaveLength(0);
+    cleanup();
+    render(<AppNovo />);
+    expect(screen.getByRole('button', { name: 'Ver demonstração' })).toBeTruthy();
+  });
+
   it('a foto não é enviada: a resposta explica o motivo', () => {
     demo.ligar();
     expect(responder('post', '/receipts/process')).toMatchObject({ status: 400, data: { error: expect.stringMatching(/não é enviada nem lida/) } });
