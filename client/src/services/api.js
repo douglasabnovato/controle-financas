@@ -1,5 +1,6 @@
 /* Cliente HTTP da API: base configurável, token Bearer salvo no navegador e mensagens de erro normalizadas */
 import axios from 'axios';
+import { demo, demoAdapter } from './demo';
 
 const TOKEN_KEY = 'cf_api_token';
 const PROFILE_KEY = 'active_profile_id';
@@ -10,6 +11,8 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
+  /* Demonstração: responde da memória e não leva o token */
+  if (demo.ativa()) return { ...config, adapter: demoAdapter };
   const token = storage.get(TOKEN_KEY);
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
