@@ -6,7 +6,7 @@
 
 **Resumo:** 8 de 12 aplicáveis atendidos
 
-**Finalizado:** sim — os 4 parciais dependem do responsável, cada um com issue `depende-do-responsavel`: 3 (republicar a API, #7), 5 (conta do GoatCounter, #35), 9 (tirar do ar a API antiga sem token, #47 e #7; os alertas do Dependabot foram ligados em 16/11/2026, #38) e 10 (Pages pelo Actions, #19)
+**Finalizado:** sim — os 4 parciais dependem do responsável, cada um com issue `depende-do-responsavel`: 3 (republicar a API, #7), 5 (conferir as visitas no painel do GoatCounter, #35), 9 (tirar do ar a API antiga sem token, #47 e #7; os alertas do Dependabot foram ligados em 16/11/2026, #38) e 10 (Pages pelo Actions, #19)
 
 ## Produto
 

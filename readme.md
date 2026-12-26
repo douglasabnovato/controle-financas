@@ -40,7 +40,7 @@
 **Com o responsável** (`depende-do-responsavel`)
 - #7 Republicar a API a partir da `main`; depois, #47 tirar do ar as rotas sem token da API antiga.
 - #19 Publicar o front pelo GitHub Actions, sem o build versionado em `docs/`.
-- #35 Criar a conta do GoatCounter e conferir a medição.
+- #35 Conferir as visitas no painel do GoatCounter (a conta responde desde 25/12).
 - #43 Decidir sobre as fotos com dados pessoais no histórico do Git.
 - #22 Confirmar a meta da hipótese; #39 exigir o job `e2e` para mesclar; #38 e #32 esperam só o fechamento por ele.
 
