@@ -60,9 +60,25 @@ async function digitar(page, texto) {
   await page.keyboard.type(texto);
 }
 
+/* Abre o seletor de arquivo com o Espaço (#65). No CI, a tecla já ficou uma vez sem resposta, e o teste esperou 60 s.
+   Cada tentativa confere o foco e espera 10 s; passar da primeira deixa um aviso no relatório, para a falha não sumir */
+async function abrirSeletor(page, campo, tentativas = 3) {
+  for (let i = 1; i <= tentativas; i += 1) {
+    await expect(campo).toBeFocused();
+    const espera = page.waitForEvent('filechooser', { timeout: 10_000 }).catch(() => null);
+    await page.keyboard.press('Space');
+    const seletor = await espera;
+    if (seletor) return seletor;
+    test.info().annotations.push({ type: 'instavel', description: `o seletor de arquivo não abriu na tentativa ${i}` });
+  }
+  throw new Error(`o Espaço não abriu o seletor de arquivo em ${tentativas} tentativas`);
+}
+
 /* Entra com dados fictícios e envia um cupom, tudo pelo teclado */
 async function entrarEEnviar(page) {
   const sufixo = `${Date.now()}-${Math.round(Math.random() * 1e6)}`;
+  /* Ouvir desde o início liga a interceptação do seletor antes da hora de usar */
+  page.on('filechooser', () => {});
   await page.goto('/controle-financas/');
   await expect(page.getByRole('heading', { name: 'Configurar acesso' })).toBeVisible();
   await semViolacoes(page);
@@ -88,8 +104,9 @@ async function entrarEEnviar(page) {
   await semViolacoes(page);
   await semRolagemLateral(page);
 
-  await tabAte(page, page.getByLabel(/Foto do cupom/));
-  const [seletor] = await Promise.all([page.waitForEvent('filechooser'), page.keyboard.press('Space')]);
+  const foto = page.getByLabel(/Foto do cupom/);
+  await tabAte(page, foto);
+  const seletor = await abrirSeletor(page, foto);
   await seletor.setFiles({ name: 'cupom.png', mimeType: 'image/png', buffer: PNG });
   const enviar = page.getByRole('button', { name: 'Enviar e processar cupom' });
   await tabAte(page, enviar);
